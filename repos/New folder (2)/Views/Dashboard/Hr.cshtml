@@ -1,0 +1,81 @@
+@model Intern_Managment.Models.Dashboard.HrDashboardViewModel
+
+@{
+    ViewBag.Title = "HR Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>HR Dashboard</h2>
+    <hr />
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Pending Requests</h6>
+                    <h3>@Model.PendingRequests</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Approved (Not Joined)</h6>
+                    <h3>@Model.ApprovedNotJoined</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Ongoing Internships</h6>
+                    <h3>@Model.OngoingInternships</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Ending Soon</h6>
+                    <h3>@Model.EndingSoon</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5>Pending Internship Requests</h5>
+    <table class="table table-sm table-striped">
+        <thead>
+            <tr>
+                <th>Request ID</th>
+                <th>Candidate</th>
+                <th>Department</th>
+                <th>Type</th>
+                <th>Requested On</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.PendingInternshipRequests != null && Model.PendingInternshipRequests.Any())
+            {
+                foreach (var r in Model.PendingInternshipRequests)
+                {
+                    <tr>
+                        <td>@r.RequestId</td>
+                        <td>@r.CandidateName</td>
+                        <td>@r.DepartmentName</td>
+                        <td>@r.InternshipType</td>
+                        <td>@r.RequestDate</td>
+                        <td>@r.Status</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-muted">No pending requests.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

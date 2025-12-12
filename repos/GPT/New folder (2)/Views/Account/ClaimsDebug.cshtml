@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Claims Debug";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2>Claims Debug</h2>
+
+    <p>
+        <strong>Authenticated:</strong>
+        @(User?.Identity?.IsAuthenticated == true ? "Yes" : "No")
+    </p>
+
+    @if (User?.Identity?.IsAuthenticated == true)
+    {
+        <p>
+            <strong>User Name:</strong> @User.Identity.Name
+        </p>
+
+        <h4>Claims</h4>
+        <table class="table table-bordered table-sm mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>Type</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in User.Claims)
+                {
+                    <tr>
+                        <td>@claim.Type</td>
+                        <td>@claim.Value</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-danger">You are not authenticated.</p>
+    }
+</div>

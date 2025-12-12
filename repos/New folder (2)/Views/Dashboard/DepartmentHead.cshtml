@@ -1,0 +1,109 @@
+@model Intern_Managment.Models.Dashboard.DepartmentHeadDashboardViewModel
+
+@{
+    ViewBag.Title = "Department Head Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Department Head Dashboard</h2>
+    <hr />
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Total Interns</h6>
+                    <h3>@Model.TotalInternsInDepartment</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Mentors</h6>
+                    <h3>@Model.MentorsInDepartment</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Ending Soon</h6>
+                    <h3>@Model.InternshipsEndingSoon</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Pending Evaluations</h6>
+                    <h3>@Model.PendingEvaluations</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5>Interns in Department</h5>
+    <table class="table table-sm table-striped">
+        <thead>
+            <tr>
+                <th>Intern</th>
+                <th>Type</th>
+                <th>Mentor</th>
+                <th>Status</th>
+                <th>Start</th>
+                <th>End</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.DepartmentInterns != null && Model.DepartmentInterns.Any())
+            {
+                foreach (var i in Model.DepartmentInterns)
+                {
+                    <tr>
+                        <td>@i.InternName</td>
+                        <td>@i.InternshipType</td>
+                        <td>@i.MentorName</td>
+                        <td>@i.Status</td>
+                        <td>@i.StartDate</td>
+                        <td>@i.EndDate</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-muted">No interns found for this department.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h5>Mentor Workload</h5>
+    <table class="table table-sm table-striped">
+        <thead>
+            <tr>
+                <th>Mentor</th>
+                <th>Intern Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.MentorLoads != null && Model.MentorLoads.Any())
+            {
+                foreach (var m in Model.MentorLoads)
+                {
+                    <tr>
+                        <td>@m.MentorName</td>
+                        <td>@m.InternCount</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="2" class="text-muted">No mentor data available.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

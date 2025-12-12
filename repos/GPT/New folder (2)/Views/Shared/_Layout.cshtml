@@ -1,0 +1,124 @@
+@using Microsoft.AspNetCore.Http
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Intern_Managment</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Intern_Managment.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <!-- Brand / Logo: goes to Home, NOT Login -->
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    Intern_Managment
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <!-- LEFT SIDE LINKS -->
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+
+                    <!-- RIGHT SIDE: Role dropdown + Logout / Login -->
+                    <ul class="navbar-nav ms-auto">
+
+                        @{
+                            var rolesCsv = Context.Session.GetString("AvailableRoles") ?? "";
+                            var roles = rolesCsv
+                            .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                            .Select(r => r.Trim())
+                            .ToList();
+
+                            var currentRole = Context.Session.GetString("CurrentRole") ?? "";
+                        }
+
+                        @if (User?.Identity?.IsAuthenticated == true)
+                        {
+                            <!-- Role switch dropdown (if user has roles) -->
+                            @if (roles.Any())
+                            {
+                                <li class="nav-item me-3">
+                                    <form asp-controller="Account"
+                                          asp-action="SwitchRole"
+                                          method="post"
+                                          class="d-flex align-items-center">
+                                        @Html.AntiForgeryToken()
+
+                                        <span class="me-2">Role:</span>
+
+                                        <select name="role"
+                                                class="form-select form-select-sm"
+                                                onchange="this.form.submit()">
+                                            @foreach (var r in roles)
+                                            {
+                                                <option value="@r"
+                                                        selected="@(r.Equals(currentRole, StringComparison.OrdinalIgnoreCase) ? "selected" : null)">
+                                                    @r
+                                                </option>
+                                            }
+                                        </select>
+                                    </form>
+                                </li>
+                            }
+
+                            <!-- Logout button (red) -->
+                            <li class="nav-item">
+                                <form asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post"
+                                      class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <!-- When not logged in: show Login link -->
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; @DateTime.Now.Year - Intern_Managment
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

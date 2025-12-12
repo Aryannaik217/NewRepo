@@ -1,0 +1,122 @@
+@model Intern_Managment.Models.Dashboard.HrDashboardViewModel
+
+@{
+    ViewData["Title"] = "HR Dashboard";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">HR Dashboard</h1>
+
+    <!-- Summary cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Requests</h5>
+                    <h2 class="card-text">@Model.PendingRequestsCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Approved (Not Joined)</h5>
+                    <h2 class="card-text">@Model.ApprovedNotJoinedCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Ongoing Internships</h5>
+                    <h2 class="card-text">@Model.OngoingInternshipsCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Ending Soon</h5>
+                    <h2 class="card-text">@Model.EndingSoonCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Pending Internship Requests</h4>
+        <a asp-controller="Internship"
+           asp-action="Initiate"
+           class="btn btn-success">
+            + Add Intern
+        </a>
+    </div>
+
+    <table class="table table-striped table-bordered shadow-sm">
+        <thead class="table-light">
+            <tr>
+                <th>Request ID</th>
+                <th>Candidate</th>
+                <th>Department</th>
+                <th>Type</th>
+                <th>Requested On</th>
+                <th>Status</th>
+                <th style="width: 190px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.PendingRequests == null || !Model.PendingRequests.Any())
+            {
+                <tr>
+                    <td colspan="7">No pending requests.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in Model.PendingRequests)
+                {
+                    <tr>
+                        <td>@item.RequestID</td>
+                        <td>@item.CandidateName</td>
+                        <td>@item.DepartmentName</td>
+                        <td>@item.InternshipType</td>
+                        <td>@item.CreatedAt.ToString("dd MMM yyyy")</td>
+                        <td>@item.CurrentStatus</td>
+                        <td class="text-center">
+                            <!-- APPROVE -->
+                            <form asp-controller="Internship"
+                                  asp-action="Approve"
+                                  method="post"
+                                  class="d-inline">
+                                <input type="hidden" name="id" value="@item.RequestID" />
+                                <button type="submit" class="btn btn-success btn-sm px-3">
+                                    Approve
+                                </button>
+                            </form>
+
+                            <!-- REJECT (simple, no extra JS logic) -->
+                            <form asp-controller="Internship"
+                                  asp-action="Reject"
+                                  method="post"
+                                  class="d-inline">
+                                <input type="hidden" name="id" value="@item.RequestID" />
+                                <input type="hidden" name="comments" value="" />
+                                <button type="submit" class="btn btn-danger btn-sm px-3">
+                                    Reject
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <!-- only validation scripts, NO bootstrap here -->
+    <partial name="_ValidationScriptsPartial" />
+}

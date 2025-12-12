@@ -1,0 +1,175 @@
+﻿@model Intern_Managment.Models.Admin.CreateUserViewModel
+
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Create New User</h1>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <form asp-action="CreateUser" method="post">
+        @Html.AntiForgeryToken()
+
+        @* Hidden RequestId (optional) - filled by controller GET when coming from an Approved Request *@
+        <input type="hidden" asp-for="RequestId" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label"></label>
+                    <input asp-for="Username" class="form-control" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h5>Roles</h5>
+                @if (Model.AvailableRoles != null && Model.AvailableRoles.Any())
+                {
+                    foreach (var role in Model.AvailableRoles)
+                    {
+                        var roleId = int.Parse(role.Value);
+                        <div class="form-check">
+                            <input class="form-check-input role-checkbox"
+                                   id="role_@roleId"
+                                   type="checkbox"
+                                   name="SelectedRoleIds"
+                                   value="@role.Value"
+                                   @(Model.SelectedRoleIds.Contains(roleId) ? "checked" : "") />
+                            <label class="form-check-label" for="role_@roleId">@role.Text</label>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">No roles configured.</p>
+                }
+
+                <hr />
+
+                <h5>Departments (for HR / Mentor / DepartmentHead)</h5>
+                @if (Model.AvailableDepartments != null && Model.AvailableDepartments.Any())
+                {
+                    foreach (var dept in Model.AvailableDepartments)
+                    {
+                        var deptId = int.Parse(dept.Value);
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="SelectedDepartmentIds"
+                                   value="@dept.Value"
+                                   @(Model.SelectedDepartmentIds.Contains(deptId) ? "checked" : "") />
+                            <label class="form-check-label">@dept.Text</label>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">No departments configured.</p>
+                }
+
+                <hr />
+
+                @* Start/End date fields: shown only when exactly one role selected AND that role label == "Intern" *@
+                <div id="internDatesContainer" style="display:none;">
+                    <h5>Internship Dates</h5>
+                    <div class="mb-3">
+                        <label asp-for="StartDate" class="form-label"></label>
+                        <input asp-for="StartDate" class="form-control" type="date" />
+                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="EndDate" class="form-label"></label>
+                        <input asp-for="EndDate" class="form-control" type="date" />
+                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Create User</button>
+            <a asp-controller="Dashboard" asp-action="Admin" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Show / hide intern dates. Logic:
+        // - If exactly one role checkbox is checked AND its label (text) equals "Intern" (case-insensitive) -> show.
+        // - Else hide.
+        (function () {
+            function updateInternDatesVisibility() {
+                var checked = Array.from(document.querySelectorAll('.role-checkbox:checked'));
+                if (checked.length === 1) {
+                    // find its label text
+                    var cb = checked[0];
+                    var labelEl = document.querySelector('label[for="' + cb.id + '"]');
+                    if (labelEl) {
+                        var txt = labelEl.textContent.trim().toLowerCase();
+                        if (txt === 'intern') {
+                            document.getElementById('internDatesContainer').style.display = '';
+                            return;
+                        }
+                    }
+                }
+                document.getElementById('internDatesContainer').style.display = 'none';
+            }
+
+            // wire up events
+            document.querySelectorAll('.role-checkbox').forEach(function (el) {
+                el.addEventListener('change', updateInternDatesVisibility);
+            });
+
+            // initial run (page loaded with preselected roles)
+            updateInternDatesVisibility();
+        })();
+    </script>
+}

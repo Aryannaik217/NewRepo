@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "Department Head Dashboard";
+}
+
+<div class="container mt-4">
+    <!-- Title + Add button in one row -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Department Head Dashboard</h1>
+
+        <!-- Add Intern button (top-right) -->
+        <a asp-controller="Internship"
+           asp-action="Initiate"
+           class="btn btn-success">
+            + Add Intern
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Bucket 1: Approve Interns -->
+        <div class="col-md-6">
+            <a asp-controller="Dashboard"
+               asp-action="DepartmentHeadApprovals"
+               class="text-decoration-none text-dark">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="card-title mb-3">Approve Interns</h4>
+                            <p class="card-text text-muted">
+                                View and approve/reject internship requests for your department(s).
+                            </p>
+                        </div>
+                        <div class="mt-3 text-end">
+                            <span class="btn btn-primary btn-sm">Go to Approvals →</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Bucket 2: Interns in Last 1 Year -->
+        <div class="col-md-6">
+            <a asp-controller="Dashboard"
+               asp-action="DepartmentHeadInternsLastYear"
+               class="text-decoration-none text-dark">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="card-title mb-3">Interns (Last 1 Year)</h4>
+                            <p class="card-text text-muted">
+                                See all interns in your department(s) whose internship overlapped
+                                with the past 12 months.
+                            </p>
+                        </div>
+                        <div class="mt-3 text-end">
+                            <span class="btn btn-outline-primary btn-sm">View Interns →</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

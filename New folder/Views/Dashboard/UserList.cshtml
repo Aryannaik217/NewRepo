@@ -1,0 +1,39 @@
+﻿@model List<Intern_Managment.Models.Dashboard.AdminUserRow>
+
+@{
+    ViewData["Title"] = "User List";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">All Users</h2>
+
+    <table class="table table-striped table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Primary Role</th>
+                <th>Department(s)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.UserID</td>
+                    <td>@u.FullName</td>
+                    <td>@u.Email</td>
+                    <td>@u.PrimaryRole</td>
+                    <td>@u.Departments</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-controller="Dashboard" asp-action="Admin" class="btn btn-secondary mt-3">
+        ← Back to Dashboard
+    </a>
+
+</div>

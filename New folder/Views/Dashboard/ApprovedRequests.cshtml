@@ -1,0 +1,74 @@
+﻿@model IEnumerable<Intern_Managment.Models.Dashboard.ApprovedRequestRow>
+
+@{
+    ViewData["Title"] = "Approved Internship Requests (Pending User Creation)";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Approved Internship Requests (Pending User Creation)</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            There are no approved internship requests pending user creation.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Type</th>
+                        <th>Department</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.RequestID</td>
+                            <td>@item.CandidateName</td>
+                            <td>@item.CandidateEmail</td>
+                            <td>@item.CandidatePhone</td>
+                            <td>@item.InternshipType</td>
+                            <td>@item.DepartmentName</td>
+                            <td>@item.RequestedStartDate?.ToString("yyyy-MM-dd")</td>
+                            <td>@item.RequestedEndDate?.ToString("yyyy-MM-dd")</td>
+                            <td class="text-center">
+                                <!-- CREATE USER BUTTON -->
+                                <a asp-controller="Account"
+                                   asp-action="CreateUser"
+                                   asp-route-requestId="@item.RequestID"
+                                   class="btn btn-sm btn-primary">
+                                    Create User
+                                </a>
+
+                                <!-- DELETE APPROVED REQUEST (POST) -->
+                                <form asp-controller="Dashboard"
+                                      asp-action="DeleteApproved"
+                                      method="post"
+                                      class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.RequestID" />
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Are you sure you want to delete this approved request?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

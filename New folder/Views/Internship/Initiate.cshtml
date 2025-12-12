@@ -1,0 +1,69 @@
+﻿@model Intern_Managment.Models.InternRegistrationViewModel
+
+@{
+    ViewData["Title"] = "Register New Intern";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Register New Intern</h2>
+
+    <form asp-action="Initiate" method="post">
+        <div class="mb-3">
+            <label asp-for="CandidateName" class="form-label"></label>
+            <input asp-for="CandidateName" class="form-control" />
+            <span asp-validation-for="CandidateName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CandidateEmail" class="form-label"></label>
+            <input asp-for="CandidateEmail" class="form-control" />
+            <span asp-validation-for="CandidateEmail" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CandidatePhone" class="form-label"></label>
+            <input asp-for="CandidatePhone" class="form-control" />
+            <span asp-validation-for="CandidatePhone" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CollegeName" class="form-label"></label>
+            <input asp-for="CollegeName" class="form-control" />
+            <span asp-validation-for="CollegeName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="InternshipTypeID" class="form-label"></label>
+            <select asp-for="InternshipTypeID" asp-items="Model.InternshipTypes" class="form-select">
+                <option value="">-- Select Internship Type --</option>
+            </select>
+            <span asp-validation-for="InternshipTypeID" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DepartmentID" class="form-label"></label>
+            <select asp-for="DepartmentID" asp-items="Model.Departments" class="form-select">
+                <option value="">-- Select Department --</option>
+            </select>
+            <span asp-validation-for="DepartmentID" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="RequestedStartDate" class="form-label"></label>
+            <input asp-for="RequestedStartDate" class="form-control" type="date" />
+            <span asp-validation-for="RequestedStartDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="RequestedEndDate" class="form-label"></label>
+            <input asp-for="RequestedEndDate" class="form-control" type="date" />
+            <span asp-validation-for="RequestedEndDate" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit for Approval</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

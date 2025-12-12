@@ -1,0 +1,79 @@
+@model Intern_Managment.Models.Dashboard.AdminDashboardViewModel
+
+@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Admin Dashboard</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Total Users</h6>
+                    <h3>@Model.TotalUsers</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Active Roles</h6>
+                    <h3>@Model.ActiveRoles</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Active Departments</h6>
+                    <h3>@Model.ActiveDepartments</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Active Interns</h6>
+                    <h3>@Model.ActiveInterns</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5>Recent Approval Activity</h5>
+    <table class="table table-sm table-striped">
+        <thead>
+            <tr>
+                <th>Request</th>
+                <th>Action</th>
+                <th>By</th>
+                <th>On</th>
+                <th>Comments</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentApprovals != null && Model.RecentApprovals.Any())
+            {
+                foreach (var a in Model.RecentApprovals)
+                {
+                    <tr>
+                        <td>@a.RequestId</td>
+                        <td>@a.ActionStatus</td>
+                        <td>@a.ActionTakenByName</td>
+                        <td>@a.ActionTakenOn.ToString("dd-MMM-yyyy HH:mm")</td>
+                        <td>@a.Comments</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-muted">No recent approvals to show.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

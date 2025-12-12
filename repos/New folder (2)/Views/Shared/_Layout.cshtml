@@ -1,0 +1,95 @@
+@using Microsoft.AspNetCore.Http
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Intern_Managment</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Intern_Managment.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- HEADER ALWAYS ON TOP -->
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Intern_Managment</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+
+                    @{
+                        var httpContext = Context;
+                        string currentRole = httpContext?.Session.GetString("CurrentRole") ?? "";
+
+                        var rolesString = httpContext?.Session.GetString("AvailableRoles");
+                        var roles = !string.IsNullOrEmpty(rolesString)
+                            ? rolesString.Split(',').Select(r => r.Trim()).ToList()
+                            : new List<string>();
+                    }
+
+                    @if (roles.Any())
+                    {
+                        <form asp-controller="Account"
+                              asp-action="ChangeRole"
+                              method="post"
+                              class="d-flex align-items-center">
+
+                            <span class="navbar-text me-2">
+                                <strong>Role:</strong>
+                            </span>
+
+                            <select name="selectedRole"
+                                    class="form-select form-select-sm me-2"
+                                    onchange="this.form.submit()">
+                                @foreach (var role in roles)
+                                {
+                                    <option value="@role" selected="@(role == currentRole)">
+                                        @role
+                                    </option>
+
+                                }
+                            </select>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Login</a>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- BODY (LOGIN GETS SPECIAL FULL-WIDTH BACKGROUND BUT STILL UNDER HEADER/FOOTER) -->
+    @RenderBody()
+
+    <!-- FOOTER ALWAYS VISIBLE -->
+    <footer class="border-top footer text-muted mt-3">
+        <div class="container">
+            &copy; @DateTime.Now.Year - Intern_Managment
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

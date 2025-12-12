@@ -1,0 +1,29 @@
+﻿@model Intern_Managment.Models.RoleSelectionViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewBag.Title = "Select Role";
+    Layout = "_Layout";
+}
+
+<h2>Select Your Role</h2>
+
+<form asp-action="SelectRole" method="post" novalidate>
+    <div>
+        <label asp-for="SelectedRole"></label>
+
+        <select asp-for="SelectedRole"
+                asp-items="@(new SelectList(Model.Roles))">
+            <option value="">-- Select --</option>
+        </select>
+
+        <span asp-validation-for="SelectedRole" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit">Proceed</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

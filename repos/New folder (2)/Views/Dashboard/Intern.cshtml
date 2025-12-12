@@ -1,0 +1,99 @@
+@model Intern_Managment.Models.Dashboard.InternDashboardViewModel
+
+@{
+    ViewBag.Title = "Intern Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Intern Dashboard</h2>
+    <hr />
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>@Model.InternName</h5>
+            <p class="mb-1">
+                <strong>Internship Type:</strong> @Model.InternshipType
+            </p>
+            <p class="mb-1">
+                <strong>Department:</strong> @Model.DepartmentName
+            </p>
+            <p class="mb-1">
+                <strong>Mentor:</strong> @Model.MentorName
+            </p>
+            <p class="mb-1">
+                <strong>Duration:</strong> @Model.StartDate - @Model.EndDate
+            </p>
+            <p class="mb-0">
+                <strong>Status:</strong> @Model.Status
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h5>My Documents</h5>
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr>
+                        <th>Document</th>
+                        <th>Status</th>
+                        <th>Uploaded On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Documents != null && Model.Documents.Any())
+                    {
+                        foreach (var d in Model.Documents)
+                        {
+                            <tr>
+                                <td>@d.DocumentName</td>
+                                <td>@d.Status</td>
+                                <td>@d.UploadedOn</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-muted">No documents uploaded yet.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-6">
+            <h5>Requests & Approvals</h5>
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>By</th>
+                        <th>On</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Approvals != null && Model.Approvals.Any())
+                    {
+                        foreach (var a in Model.Approvals)
+                        {
+                            <tr>
+                                <td>@a.Action</td>
+                                <td>@a.PerformedBy</td>
+                                <td>@a.PerformedOn</td>
+                                <td>@a.Comments</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-muted">No approval history yet.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

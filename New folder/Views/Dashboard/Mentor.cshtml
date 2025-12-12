@@ -1,0 +1,89 @@
+@model Intern_Managment.Models.Dashboard.MentorDashboardViewModel
+@inject Intern_Managment.Services.IEncryptedRouteService EncryptedRoutes
+
+@{
+    ViewBag.Title = "Mentor Dashboard";
+}
+
+<div class="container mt-4">
+    <!-- Title + Add button in one row -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Mentor Dashboard</h1>
+
+        <!-- Add Intern button (top-right) -->
+        <a href="@(EncryptedRoutes.GetPath("Internship", "Initiate"))"
+           class="btn btn-success">
+            + Add Intern
+        </a>
+    </div>
+   
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>My Active Interns</h6>
+                    <h3>@Model.MyActiveInterns</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Ending Soon</h6>
+                    <h3>@Model.InternsEndingSoon</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Pending Document Approvals</h6>
+                    <h3>@Model.PendingDocumentApprovals</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>Pending Feedback</h6>
+                    <h3>@Model.PendingFeedbacks</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5>My Interns</h5>
+    <table class="table table-sm table-striped">
+        <thead>
+            <tr>
+                <th>Intern</th>
+                <th>Type</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.MyInterns != null && Model.MyInterns.Any())
+            {
+                foreach (var i in Model.MyInterns)
+                {
+                    <tr>
+                        <td>@i.InternName</td>
+                        <td>@i.InternshipType</td>
+                        <td>@i.StartDate</td>
+                        <td>@i.EndDate</td>
+                        <td>@i.Status</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-muted">No interns assigned yet.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

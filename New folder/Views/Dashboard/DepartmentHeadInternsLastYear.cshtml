@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Department Head - Interns (Last 1 Year)";
+    var interns = (IEnumerable<dynamic>)Model;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Interns in Your Department (Last 1 Year)</h2>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Message as string))
+    {
+        <div class="alert alert-info">@ViewBag.Message</div>
+    }
+    else if (!interns.Any())
+    {
+        <div class="alert alert-info">No interns found in the last year for your departments.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>Intern ID</th>
+                    <th>Intern Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Internship Type</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var i in interns)
+                {
+                    <tr>
+                        <td>@i.InternID</td>
+                        <td>@i.InternName</td>
+                        <td>@i.Email</td>
+                        <td>@i.PhoneNumber</td>
+                        <td>@i.DepartmentName</td>
+                        <td>@i.InternshipType</td>
+                        <td>@i.StartDate?.ToString("yyyy-MM-dd")</td>
+                        <td>@i.EndDate?.ToString("yyyy-MM-dd")</td>
+                        <td>@i.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
